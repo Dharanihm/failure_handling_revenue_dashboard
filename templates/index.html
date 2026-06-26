@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+ARPU Cohort Revenue Dashboard
+</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet"
+href="/static/style.css">
+
+
+</head>
+
+
+<body>
+
+
+<h1>
+Revenue Analytics Dashboard
+</h1>
+
+
+
+{% if error %}
+
+<h2>{{error}}</h2>
+
+
+{% else %}
+
+
+
+<div class="cards">
+
+
+<div>
+<h3>Total Revenue</h3>
+
+<p>
+₹ {{revenue}}
+</p>
+
+</div>
+
+
+<div>
+
+<h3>Total Users</h3>
+
+<p>
+{{users}}
+</p>
+
+</div>
+
+
+
+<div>
+
+<h3>ARPU</h3>
+
+<p>
+₹ {{arpu}}
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<h2>
+Cohort Revenue
+</h2>
+
+
+<canvas id="cohortChart"></canvas>
+
+
+
+
+<script>
+
+
+const ctx =
+document.getElementById(
+"cohortChart"
+);
+
+
+
+new Chart(ctx, {
+
+
+type:"bar",
+
+
+data:{
+
+
+labels:
+{{cohorts|safe}},
+
+
+datasets:[{
+
+label:
+"Revenue",
+
+data:
+{{revenues|safe}}
+
+}]
+
+
+}
+
+
+
+});
+
+
+
+</script>
+
+
+
+{% endif %}
+
+
+
+</body>
+
+</html> 
